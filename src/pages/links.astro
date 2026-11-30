@@ -1,20 +1,21 @@
 ---
+import { url } from "../lib/url";
 // Link-in-bio page for the Instagram profile: pennstatealphas.com/links
 import Layout from "../layouts/Layout.astro";
 import chapter from "../data/chapter.json";
 
 const links = [
   { label: "Follow us on Instagram", href: `https://instagram.com/${chapter.instagram}` },
-  { label: "Find your line in the lineage", href: "/lineage/" },
-  { label: "Signature programs", href: "/#programs" },
-  { label: "Membership", href: "/#membership" },
+  { label: "Find your line in the lineage", href: url("/lineage/") },
+  { label: "Signature programs", href: url("/#programs") },
+  { label: "Membership", href: url("/#membership") },
   { label: "Email the chapter", href: `mailto:${chapter.email}` },
 ];
 ---
 
 <Layout title="Links | Penn State Alphas">
   <section class="links wrap">
-    <img src="/img/gamma-nu-crest.webp" alt="Gamma Nu chapter crest" width="140" height="140" />
+    <img src={url("/img/gamma-nu-crest.webp")} alt="Gamma Nu chapter crest" width="140" height="140" />
     <h1>Penn State Alphas</h1>
     <p>{chapter.fullName}. Chartered April 10, 1947.</p>
     <ul>

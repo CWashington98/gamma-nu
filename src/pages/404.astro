@@ -1,4 +1,5 @@
 ---
+import { url } from "../lib/url";
 import Layout from "../layouts/Layout.astro";
 ---
 
@@ -7,8 +8,8 @@ import Layout from "../layouts/Layout.astro";
     <h1>This page isn't here.</h1>
     <p>It may have moved when the site was rebuilt. Try the home page or the lineage.</p>
     <div class="actions">
-      <a class="btn" href="/">Go to the home page</a>
-      <a class="btn ghost" href="/lineage/">Open the lineage</a>
+      <a class="btn" href={url("/")}>Go to the home page</a>
+      <a class="btn ghost" href={url("/lineage/")}>Open the lineage</a>
     </div>
   </section>
 </Layout>

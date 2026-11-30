@@ -20,20 +20,23 @@ npm run build     # outputs dist/
 
 Ask Claude or ChatGPT (with repo access), for example: "Add the Spring 2027 line" or "Update the e-board for next year." [AGENTS.md](AGENTS.md) tells the assistant where everything lives and which brand rules apply. If you'd rather do it by hand, all content is in `src/data/`.
 
-## Hosting (about $12 a year, for the domain)
+## Hosting
 
-1. Push this repo to a GitHub account the chapter controls, with at least two admins.
-2. In Cloudflare, go to Workers & Pages, create a Pages project from the repo, and set the build command to `npm run build` and the output directory to `dist`.
-3. Point `pennstatealphas.com` at the Pages project, then cancel the Wix plan.
+**GitHub Pages (current).** `.github/workflows/deploy.yml` builds and publishes the site on every push to `main` and again every night, which pulls new Instagram posts and drops past events. Hosting is free, and the custom domain costs about $12 a year.
+
+To move to the chapter's domain: in the repo's Settings, under Pages, add `pennstatealphas.com` as the custom domain, point the domain's DNS at GitHub Pages, then cancel the Wix plan. The site builds at the domain root by default, so nothing in the code changes.
+
+**Cloudflare Pages (alternative).** Create a Pages project from the repo with build command `npm run build` and output directory `dist`. For the nightly refresh, add a Cloudflare deploy hook and call it from a scheduled workflow.
+
+Whichever host you use, keep the repo in a GitHub account or organization the chapter controls, with at least two admins.
 
 ## Connecting Instagram
 
 1. Switch @pennstatealphas to a Business or Creator account.
 2. Create an app at developers.facebook.com, add the Instagram API with Instagram Login, and generate a long-lived token for the account.
-3. In Cloudflare Pages, go to Settings and then Environment variables, and add `IG_ACCESS_TOKEN`.
-4. Create a Cloudflare deploy hook and save its URL as the GitHub secret `CF_DEPLOY_HOOK`. `.github/workflows/nightly.yml` rebuilds every night, which pulls new posts and refreshes the token.
+3. Add it as the repository secret `IG_ACCESS_TOKEN` (Settings, then Secrets and variables, then Actions). On Cloudflare, add it as a build environment variable instead.
 
-Until a token is set, the feed shows archive photos and says so.
+The nightly build refreshes the token, so it doesn't expire. Until a token is set, the feed shows archive photos and says so.
 
 ## Content sources
 

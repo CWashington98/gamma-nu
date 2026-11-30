@@ -1,4 +1,5 @@
 ---
+import { url } from "../lib/url";
 import { label, lineOf, type Line } from "../lib/lineage";
 
 interface Props {
@@ -17,7 +18,7 @@ const officers = [
 <article class:list={["plaque", { compact, charter: line.charter }]} id={line.id} data-search={searchText}>
   <header class="plaque-head">
     <p class="when">
-      {line.charter ? <>Chartered April 10, {line.year}</> : <a href={`/lineage/#${line.id}`}>{label(line)}</a>}
+      {line.charter ? <>Chartered April 10, {line.year}</> : <a href={url(`/lineage/#${line.id}`)}>{label(line)}</a>}
     </p>
     {line.name ? <h3 class="name">{line.name}</h3> : <h3 class="name unnamed">Line name not on record</h3>}
   </header>
@@ -26,7 +27,7 @@ const officers = [
     {
       line.charter && !compact && (
         <figure class="charter-photo">
-          <img src="/img/gamma-nu-1948.webp" alt="Brothers of Gamma Nu in 1948, a year after the charter" width="450" height="302" loading="lazy" />
+          <img src={url("/img/gamma-nu-1948.webp")} alt="Brothers of Gamma Nu in 1948, a year after the charter" width="450" height="302" loading="lazy" />
           <figcaption>Gamma Nu in 1948, a year after the charter.</figcaption>
         </figure>
       )

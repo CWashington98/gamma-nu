@@ -1,4 +1,5 @@
 ---
+import { url } from "../lib/url";
 import Layout from "../layouts/Layout.astro";
 import NameWall from "../components/NameWall.astro";
 import Plaque from "../components/Plaque.astro";
@@ -41,7 +42,7 @@ const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", y
 
   <figure class="steps">
     <img
-      src="/img/old-main-steps.webp"
+      src={url("/img/old-main-steps.webp")}
       alt="Brothers of Gamma Nu in black suits and black-and-gold ties on the steps of Old Main"
       width="1920"
       height="1146"
@@ -65,7 +66,7 @@ const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", y
           Originators.
         </p>
         <figure>
-          <img src="/img/gamma-nu-1948.webp" alt="Brothers of Gamma Nu in 1948, a year after the charter" width="450" height="302" loading="lazy" />
+          <img src={url("/img/gamma-nu-1948.webp")} alt="Brothers of Gamma Nu in 1948, a year after the charter" width="450" height="302" loading="lazy" />
           <figcaption>Gamma Nu in 1948, a year after the charter.</figcaption>
         </figure>
         <ul class="originator-names">
@@ -86,7 +87,7 @@ const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", y
           instagram.posts.slice(0, 6).map((post) => (
             <li>
               <a href={post.permalink}>
-                <img src={post.image} alt={post.caption} width="720" height="720" loading="lazy" />
+                <img src={url(post.image)} alt={post.caption} width="720" height="720" loading="lazy" />
                 <span class="ig-caption">
                   {post.caption}
                   {post.timestamp && <time datetime={post.timestamp}>{fmt.format(new Date(post.timestamp))}</time>}
@@ -144,7 +145,7 @@ const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", y
       <div class="latest">
         {latest.map((line) => <Plaque line={line} compact />)}
       </div>
-      <form class="find" action="/lineage/" method="get" role="search">
+      <form class="find" action={url("/lineage/")} method="get" role="search">
         <label for="find-q">Find a brother or line</label>
         <div class="find-row">
           <input id="find-q" name="q" type="search" placeholder="Name, line name or year" autocomplete="off" />
