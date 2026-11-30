@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import NameWall from "../components/NameWall.astro";
 import Plaque from "../components/Plaque.astro";
+import Events from "../components/Events.astro";
 import chapter from "../data/chapter.json";
 import instagram from "../data/instagram.json";
 import { lines, brotherCount } from "../lib/lineage";
@@ -29,12 +30,14 @@ const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", y
         The Mighty Gamma Nu Chapter of Alpha Phi Alpha Fraternity, Inc. at Penn State. Chartered April 10, 1947.
       </p>
       <div class="actions">
-        <a class="btn" href="/lineage/">Find your line</a>
-        <a class="btn ghost" href={`https://instagram.com/${chapter.instagram}`}>Follow @{chapter.instagram}</a>
+        <a class="btn" href={`https://instagram.com/${chapter.instagram}`}>Follow @{chapter.instagram}</a>
+        <a class="btn ghost" href="#events">See upcoming events</a>
       </div>
       <p class="wall-note">The names behind this page belong to the {brotherCount} brothers in our recorded lineage.</p>
     </div>
   </section>
+
+  <Events />
 
   <figure class="steps">
     <img

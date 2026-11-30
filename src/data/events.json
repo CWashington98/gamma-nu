@@ -1,0 +1,38 @@
+{
+  "sample": true,
+  "events": [
+    {
+      "title": "Founders' Day: Alpha Phi Alpha turns 120",
+      "start": "2026-12-04",
+      "location": "Location announced on Instagram",
+      "summary": "Celebrating 120 years since seven men founded Alpha Phi Alpha at Cornell on December 4, 1906."
+    },
+    {
+      "title": "Dr. Martin Luther King Jr. Oratorical Contest",
+      "start": "2027-01-20T18:30",
+      "end": "2027-01-20T20:30",
+      "location": "HUB-Robeson Center",
+      "summary": "Students compete for a scholarship with speeches on Dr. King's legacy. Open to all Penn State students."
+    },
+    {
+      "title": "Alpha Week",
+      "start": "2027-02-15",
+      "end": "2027-02-19",
+      "location": "Across campus",
+      "summary": "A week of service, workshops and events built around the fraternity's national programs."
+    },
+    {
+      "title": "Gamma Nu's 80th charter anniversary",
+      "start": "2027-04-10",
+      "location": "State College, PA",
+      "summary": "Eighty years since sixteen men chartered Gamma Nu at Pennsylvania State College. Alumni brothers, come home."
+    },
+    {
+      "title": "Miss Black & Gold Scholarship Pageant",
+      "start": "2027-04-17T19:00",
+      "end": "2027-04-17T21:30",
+      "location": "Location announced on Instagram",
+      "summary": "Our scholarship pageant, open to women of every background. Tickets go on sale in March."
+    }
+  ]
+}

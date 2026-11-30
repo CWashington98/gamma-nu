@@ -94,8 +94,13 @@ const names = allNames;
     color: var(--gold-leaf);
     opacity: 0;
     transition: opacity 400ms ease;
-    -webkit-mask-image: radial-gradient(circle 240px at var(--x) var(--y), #000 0%, #000 25%, rgba(0, 0, 0, 0.45) 60%, transparent 100%);
-    mask-image: radial-gradient(circle 240px at var(--x) var(--y), #000 0%, #000 25%, rgba(0, 0, 0, 0.45) 60%, transparent 100%);
+    /* The glow follows the pointer but fades out over the headline and buttons, so text stays readable. */
+    --spot: radial-gradient(circle 240px at var(--x) var(--y), #000 0%, #000 25%, rgba(0, 0, 0, 0.45) 60%, transparent 100%);
+    --keep-clear: linear-gradient(to right, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 48%, #000 72%);
+    -webkit-mask-image: var(--spot), var(--keep-clear);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--spot), var(--keep-clear);
+    mask-composite: intersect;
   }
 
   .wall[data-lit] .lit {

@@ -151,7 +151,7 @@ ol {
 }
 
 .btn.ghost {
-  background: transparent;
+  background: rgba(0, 0, 0, 0.85);
   color: var(--limestone);
   border-color: var(--rule);
 }

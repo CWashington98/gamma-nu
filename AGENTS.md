@@ -2,12 +2,17 @@
 
 You are editing the website of the Mighty Gamma Nu Chapter of Alpha Phi Alpha Fraternity, Inc. at Penn State. The person asking is usually a chapter officer, not a developer. Make the change, run `npm run build`, and summarize what changed in plain language.
 
+## Who the site is for
+
+In priority order: Penn State students deciding whether to come out to an event or follow the chapter, alumni brothers (lineage, anniversaries, giving back), and the university, partners and families checking that the chapter is credible. The site's job is to turn a visit into an Instagram follow or a seat at the next event. Keep those two calls to action at the top of the home page.
+
 ## Where content lives
 
 Every routine edit is a data edit. Pages read from these files; change the data, not the page markup.
 
 | Request | File |
 | --- | --- |
+| New event, event change | `src/data/events.json` (past events drop off on their own; set `"sample": false` once real events are in) |
 | New e-board, officer change | `src/data/chapter.json` → `officers` |
 | New line crossed, lineage correction | `src/data/lineage.json` (newest line first) |
 | Program text, honors, eligibility, links | `src/data/chapter.json` |
