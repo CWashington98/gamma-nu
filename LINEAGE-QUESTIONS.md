@@ -16,9 +16,10 @@ The charter list has **Dennis Hoggard**. The evidence points to the Penn State f
 - Is the charter member Dennie W. Hoggard Jr.? Should the lineage read "Dennie W. Hoggard Jr."?
 - Answer:
 
-### 3. Christopher Johnson (DP, Spring 2004; ADP, Fall 2002)
-His name doesn't appear in any Gamma Nu line. He may have crossed at another chapter.
-- Where and when did he cross? Should we note it?
+### 3. Christopher "CJ" Johnson (DP, Spring 2004; ADP, Fall 2002): the missing Souljas of the Night line
+His name doesn't appear in any recorded line. Bro. Crishon M. Washington says CJ crossed with **Souljas of the Night**, a line that isn't in the lineage at all. He was ADP by Fall 2002, so the line likely crossed between Spring 1999 and Fall 2002, a stretch with no recorded lines.
+- Was Souljas of the Night a Gamma Nu line? Which season and year?
+- Who was on it, in line order, and who were the DP and ADP?
 - Answer:
 
 ### 4. Alain LaFontant (ADP, Fall 1993)
