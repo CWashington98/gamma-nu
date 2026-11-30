@@ -29,6 +29,8 @@ A new line goes at the top of `lineage.json`:
 
 `id` is `season-year`, lowercase; add `-2` when two lines share a season. Use `"name": null` when a line name or brother's name is not on record. Copy line names exactly as given, including Greek letters and numerals used as letters (`REIΓΝ OF PHIDELITY`, `DI7INE INTERVENTION`).
 
+Change a name in the lineage only on a brother's confirmation. Log anything doubtful (a spelling, a missing name, a DP who doesn't match a brother) in `LINEAGE-QUESTIONS.md`, and run `npm run lineage:check` after every lineage edit. When an answer comes in, apply it and move the item to the file's Resolved section, noting who confirmed it.
+
 ## Brand rules
 
 The fraternity enforces its brand standards, and a violation can affect the chapter's standing.

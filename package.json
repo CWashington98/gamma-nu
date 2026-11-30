@@ -9,7 +9,8 @@
     "sync:instagram": "node scripts/sync-instagram.mjs",
     "build": "node scripts/sync-instagram.mjs && astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "lineage:check": "node scripts/check-lineage.mjs"
   },
   "dependencies": {
     "@fontsource-variable/montserrat": "^5.3.0",

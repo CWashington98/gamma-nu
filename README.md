@@ -37,4 +37,4 @@ Until a token is set, the feed shows archive photos and says so.
 
 ## Content sources
 
-Text, lineage, honors and photos were imported from the current Wix site (pennstatealphas.com) in November 2026. A few known gaps carry over from it, such as missing names in some older lines. Corrections go to `src/data/`.
+Text, lineage, honors and photos were imported from the current Wix site (pennstatealphas.com) in November 2026. Open questions about the lineage (spellings, missing names, lines without a recorded name) are tracked in [LINEAGE-QUESTIONS.md](LINEAGE-QUESTIONS.md). Run `npm run lineage:check` to find new ones.
