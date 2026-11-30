@@ -141,10 +141,11 @@ ol {
   letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
-.btn:hover {
+.btn:hover,
+.btn.ghost:hover {
   background: var(--gold-leaf);
   border-color: var(--gold-leaf);
   color: var(--black);
@@ -154,11 +155,6 @@ ol {
   background: rgba(0, 0, 0, 0.85);
   color: var(--limestone);
   border-color: var(--rule);
-}
-
-.btn.ghost:hover {
-  border-color: var(--gold-leaf);
-  color: var(--gold-leaf);
 }
 
 .visually-hidden {
