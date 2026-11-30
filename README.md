@@ -1,6 +1,6 @@
 # Penn State Alphas
 
-Website for the Mighty Gamma Nu Chapter of Alpha Phi Alpha Fraternity, Inc., chartered at Penn State on April 10, 1947. A static Astro site meant to run on Cloudflare's free tier and to be updated by asking an AI assistant.
+Website for the Mighty Gamma Nu Chapter of Alpha Phi Alpha Fraternity, Inc., chartered at Penn State on April 10, 1947. A static Astro site that hosts for free (GitHub Pages or Cloudflare) and is updated by asking an AI assistant.
 
 ## Run it
 
