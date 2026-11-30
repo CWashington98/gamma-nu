@@ -1,0 +1,62 @@
+---
+// Link-in-bio page for the Instagram profile: pennstatealphas.com/links
+import Layout from "../layouts/Layout.astro";
+import chapter from "../data/chapter.json";
+
+const links = [
+  { label: "Follow us on Instagram", href: `https://instagram.com/${chapter.instagram}` },
+  { label: "Find your line in the lineage", href: "/lineage/" },
+  { label: "Signature programs", href: "/#programs" },
+  { label: "Membership", href: "/#membership" },
+  { label: "Email the chapter", href: `mailto:${chapter.email}` },
+];
+---
+
+<Layout title="Links | Penn State Alphas">
+  <section class="links wrap">
+    <img src="/img/gamma-nu-crest.webp" alt="Gamma Nu chapter crest" width="140" height="140" />
+    <h1>Penn State Alphas</h1>
+    <p>{chapter.fullName}. Chartered April 10, 1947.</p>
+    <ul>
+      {links.map((l) => <li><a class="btn ghost" href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .links {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    max-width: 30rem;
+    padding-block: clamp(3rem, 8vw, 5rem);
+    text-align: center;
+  }
+
+  img {
+    width: 140px;
+  }
+
+  h1 {
+    font-size: var(--step-2);
+    margin-top: 0.5rem;
+  }
+
+  p {
+    color: var(--ash);
+    font-size: var(--step--1);
+  }
+
+  ul {
+    display: grid;
+    gap: 0.75rem;
+    width: 100%;
+    margin-top: 1.5rem;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+    font-size: var(--step-0);
+  }
+</style>

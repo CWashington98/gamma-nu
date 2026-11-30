@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers static assets. `npx wrangler deploy` after `npm run build`.
+  // Cloudflare Pages works too: build command `npm run build`, output directory `dist`.
+  "name": "gamma-nu",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

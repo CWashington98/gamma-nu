@@ -1,0 +1,217 @@
+---
+import { label, lineOf, type Line } from "../lib/lineage";
+
+interface Props {
+  line: Line;
+  compact?: boolean;
+  searchText?: string;
+}
+
+const { line, compact = false, searchText } = Astro.props;
+const officers = [
+  ...line.dp.map((name) => ({ role: "DP", name })),
+  ...line.adp.map((name) => ({ role: "ADP", name })),
+];
+---
+
+<article class:list={["plaque", { compact, charter: line.charter }]} id={line.id} data-search={searchText}>
+  <header class="plaque-head">
+    <p class="when">
+      {line.charter ? <>Chartered April 10, {line.year}</> : <a href={`/lineage/#${line.id}`}>{label(line)}</a>}
+    </p>
+    {line.name ? <h3 class="name">{line.name}</h3> : <h3 class="name unnamed">Line name not on record</h3>}
+  </header>
+
+  <div class="plaque-body">
+    {
+      line.charter && !compact && (
+        <figure class="charter-photo">
+          <img src="/img/gamma-nu-1948.webp" alt="Brothers of Gamma Nu in 1948, a year after the charter" width="450" height="302" loading="lazy" />
+          <figcaption>Gamma Nu in 1948, a year after the charter.</figcaption>
+        </figure>
+      )
+    }
+    <ol class="brothers">
+      {
+        line.brothers.map((b) => (
+          <li data-name={b.name?.toLowerCase() ?? ""}>
+            {b.n !== null && <span class="n">{b.n}</span>}
+            {b.name ? <span class="engraved">{b.name}</span> : <span class="missing">Name not on record</span>}
+          </li>
+        ))
+      }
+    </ol>
+
+    {
+      officers.length > 0 && !compact && (
+        <ul class="officers">
+          {officers.map(({ role, name }) => {
+            const own = lineOf(name, line.id);
+            return (
+              <li data-name={name.toLowerCase()}>
+                <span class="role">{role}</span> {name}
+                {own && (
+                  <a class="crossed" href={`#${own.id}`} title={own.name ?? undefined}>
+                    {label(own)} line
+                  </a>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .plaque {
+    display: grid;
+    grid-template-columns: minmax(9rem, 1fr) 3fr;
+    gap: 1rem clamp(1.5rem, 4vw, 3rem);
+    padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+    border-top: 1px solid var(--rule);
+    align-content: start;
+  }
+
+  .plaque.compact {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (max-width: 680px) {
+    .plaque {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .when {
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: var(--gold-leaf);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 0.5rem;
+  }
+
+  .when a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .when a:hover {
+    text-decoration: underline;
+  }
+
+  .name {
+    font-size: var(--step-2);
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  .compact .name {
+    font-size: var(--step-1);
+  }
+
+  .name.unnamed {
+    font-size: var(--step-0);
+    font-weight: 500;
+    color: var(--ash);
+  }
+
+  .plaque-body {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+
+  .compact .plaque-body {
+    gap: 1rem;
+  }
+
+  .brothers {
+    columns: 15rem auto;
+    column-gap: 2rem;
+  }
+
+  .compact .brothers {
+    columns: 1;
+  }
+
+  .brothers li {
+    display: flex;
+    gap: 0.85rem;
+    align-items: baseline;
+    padding-block: 0.3rem;
+    break-inside: avoid;
+  }
+
+  .n {
+    min-width: 1.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .missing {
+    font-size: 0.85rem;
+    color: var(--ash);
+    font-style: italic;
+  }
+
+  .officers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 2rem;
+    font-size: var(--step--1);
+    color: var(--ash);
+  }
+
+  .role {
+    font-weight: 700;
+    color: var(--limestone);
+    margin-right: 0.25rem;
+  }
+
+  .crossed {
+    margin-left: 0.5rem;
+    font-size: 0.78rem;
+    color: var(--gold);
+  }
+
+  .charter-photo {
+    margin: 0;
+    max-width: 30rem;
+  }
+
+  .charter-photo img {
+    width: 100%;
+    filter: sepia(0.35) contrast(1.05);
+    border: 1px solid var(--rule);
+  }
+
+  .charter-photo figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--ash);
+  }
+
+  /* Search states, set by the lineage page script. */
+  :global(.plaque[hidden]) {
+    display: none;
+  }
+
+  li:global(.match) .engraved,
+  li:global(.match) {
+    color: var(--gold-leaf);
+  }
+
+  li:global(.match) .engraved {
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 0.3em;
+  }
+</style>

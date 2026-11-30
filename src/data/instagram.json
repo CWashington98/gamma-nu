@@ -1,0 +1,48 @@
+{
+  "sample": true,
+  "syncedAt": null,
+  "posts": [
+    {
+      "id": "sample-1",
+      "image": "/ig/sample-1.webp",
+      "caption": "Cookout with the Penn State NPHC family. Thank you to everyone who pulled up.",
+      "permalink": "https://instagram.com/PennStateAlphas",
+      "timestamp": null
+    },
+    {
+      "id": "sample-2",
+      "image": "/ig/sample-2.webp",
+      "caption": "Black and old gold, the right way.",
+      "permalink": "https://instagram.com/PennStateAlphas",
+      "timestamp": null
+    },
+    {
+      "id": "sample-3",
+      "image": "/ig/sample-3.webp",
+      "caption": "Brother spotlight. Make it happen.",
+      "permalink": "https://instagram.com/PennStateAlphas",
+      "timestamp": null
+    },
+    {
+      "id": "sample-4",
+      "image": "/ig/sample-4.webp",
+      "caption": "On the yard between classes.",
+      "permalink": "https://instagram.com/PennStateAlphas",
+      "timestamp": null
+    },
+    {
+      "id": "sample-5",
+      "image": "/ig/sample-5.webp",
+      "caption": "Brother's Keeper: Gamma Nu alumni, still showing up.",
+      "permalink": "https://instagram.com/PennStateAlphas",
+      "timestamp": null
+    },
+    {
+      "id": "sample-6",
+      "image": "/ig/sample-6.webp",
+      "caption": "Go-to-High-School, Go-to-College mentoring with local students.",
+      "permalink": "https://instagram.com/PennStateAlphas",
+      "timestamp": null
+    }
+  ]
+}

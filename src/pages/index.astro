@@ -1,0 +1,603 @@
+---
+import Layout from "../layouts/Layout.astro";
+import NameWall from "../components/NameWall.astro";
+import Plaque from "../components/Plaque.astro";
+import chapter from "../data/chapter.json";
+import instagram from "../data/instagram.json";
+import { lines, brotherCount } from "../lib/lineage";
+
+const charter = lines.find((l) => l.charter)!;
+const latest = lines.filter((l) => !l.charter).slice(0, 3);
+
+// One entry per brother, with every office he holds.
+const officers = Object.entries(
+  chapter.officers.reduce<Record<string, string[]>>((acc, o) => {
+    (acc[o.name] ??= []).push(o.role);
+    return acc;
+  }, {}),
+);
+
+const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
+---
+
+<Layout>
+  <section class="hero">
+    <NameWall />
+    <div class="wrap hero-inner">
+      <h1>The 78th House of&nbsp;Alpha</h1>
+      <p class="lede">
+        The Mighty Gamma Nu Chapter of Alpha Phi Alpha Fraternity, Inc. at Penn State. Chartered April 10, 1947.
+      </p>
+      <div class="actions">
+        <a class="btn" href="/lineage/">Find your line</a>
+        <a class="btn ghost" href={`https://instagram.com/${chapter.instagram}`}>Follow @{chapter.instagram}</a>
+      </div>
+      <p class="wall-note">The names behind this page belong to the {brotherCount} brothers in our recorded lineage.</p>
+    </div>
+  </section>
+
+  <figure class="steps">
+    <img
+      src="/img/old-main-steps.webp"
+      alt="Brothers of Gamma Nu in black suits and black-and-gold ties on the steps of Old Main"
+      width="1920"
+      height="1146"
+      fetchpriority="high"
+    />
+    <figcaption class="wrap">Brothers of Gamma Nu on the steps of Old Main.</figcaption>
+  </figure>
+
+  <section class="section" aria-labelledby="motto">
+    <div class="wrap motto-grid">
+      <div>
+        <h2 id="motto" class="motto">{chapter.motto}.</h2>
+        <blockquote>
+          <p>“{chapter.quote.text}”</p>
+          <footer>{chapter.quote.author}, {chapter.quote.date}</footer>
+        </blockquote>
+      </div>
+      <div class="originators">
+        <p class="originators-intro">
+          Gamma Nu was chartered at what was then Pennsylvania State College by sixteen men. The chapter calls them The
+          Originators.
+        </p>
+        <figure>
+          <img src="/img/gamma-nu-1948.webp" alt="Brothers of Gamma Nu in 1948, a year after the charter" width="450" height="302" loading="lazy" />
+          <figcaption>Gamma Nu in 1948, a year after the charter.</figcaption>
+        </figure>
+        <ul class="originator-names">
+          {charter.brothers.map((b) => <li class="engraved">{b.name}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="yard">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="yard">On the yard</h2>
+        <a href={`https://instagram.com/${chapter.instagram}`}>See everything on Instagram</a>
+      </div>
+      <ul class="ig-grid">
+        {
+          instagram.posts.slice(0, 6).map((post) => (
+            <li>
+              <a href={post.permalink}>
+                <img src={post.image} alt={post.caption} width="720" height="720" loading="lazy" />
+                <span class="ig-caption">
+                  {post.caption}
+                  {post.timestamp && <time datetime={post.timestamp}>{fmt.format(new Date(post.timestamp))}</time>}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        instagram.sample && (
+          <p class="ig-note">
+            Showing archive photos as a preview. Once the chapter's Instagram is connected, new posts show up here on their
+            own every night.
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section" id="programs" aria-labelledby="programs-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="programs-title">Signature programs</h2>
+        <p>Gamma Nu's own programs, run every year alongside the fraternity's national programs.</p>
+      </div>
+      <ul class="programs">
+        {
+          chapter.programs.map((p) => (
+            <li>
+              <h3>{p.name}</h3>
+              <div>
+                {p.since && <p class="since">Since {p.since}</p>}
+                <p>{p.summary}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="national">
+        National programs: {chapter.nationalPrograms.join(", ")}.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="lineage-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="lineage-title">The lineage</h2>
+        <p>
+          Those who have walked through the doors of the 78th House are immortalized in our lineage: {lines.length} lines,
+          from 1947 to today.
+        </p>
+      </div>
+      <div class="latest">
+        {latest.map((line) => <Plaque line={line} compact />)}
+      </div>
+      <form class="find" action="/lineage/" method="get" role="search">
+        <label for="find-q">Find a brother or line</label>
+        <div class="find-row">
+          <input id="find-q" name="q" type="search" placeholder="Name, line name or year" autocomplete="off" />
+          <button class="btn" type="submit">Search the lineage</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="chapter-title">
+    <div class="wrap two-col">
+      <div>
+        <h2 id="chapter-title" class="col-title">Current chapter</h2>
+        <ul class="officer-list">
+          {
+            officers.map(([name, roles]) => (
+              <li>
+                <span class="engraved">{name}</span>
+                <span class="roles">{roles.join(", ")}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h2 class="col-title">Honors</h2>
+        <ul class="honors">
+          {
+            chapter.honors.map((h) => (
+              <li>
+                <span class="honor-title">{h.title}</span>
+                <span class="honor-from">{h.from}</span>
+                <span class="honor-years">{h.years.join(", ")}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="membership" aria-labelledby="membership-title">
+    <div class="wrap two-col">
+      <div>
+        <h2 id="membership-title" class="col-title big">Membership</h2>
+        <p class="membership-copy">
+          Membership in Alpha Phi Alpha asks for your time, your talent and a real commitment to scholarship and service.
+          Gamma Nu looks for men who already put their community first. Manly deeds, scholarship and love for all mankind.
+        </p>
+        <div class="actions">
+          <a class="btn" href={`mailto:${chapter.email}?subject=Membership%20question`}>Email the chapter</a>
+          <a class="btn ghost" href="https://apa1906.net/membership/">Fraternity membership requirements</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="eligibility-title">To be considered, you should be:</h3>
+        <ul class="eligibility">
+          {chapter.eligibility.map((e) => <li>{e}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: min(88svh, 860px);
+    padding-block: clamp(6rem, 14vh, 9rem) clamp(3rem, 7vh, 5rem);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(to top, #000 8%, rgba(0, 0, 0, 0.75) 38%, rgba(0, 0, 0, 0) 75%),
+      linear-gradient(to right, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0) 60%);
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero h1 {
+    max-width: 11ch;
+    font-size: clamp(3.4rem, 10.5vw, 9.5rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+  }
+
+  .lede {
+    max-width: 40ch;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .wall-note {
+    margin-top: 2.5rem;
+    font-size: 0.8rem;
+    color: var(--ash);
+  }
+
+  .steps {
+    margin: 0;
+  }
+
+  .steps img {
+    width: 100%;
+    max-height: 82svh;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+
+  .steps figcaption {
+    padding-block: 0.9rem;
+    font-size: 0.8rem;
+    color: var(--ash);
+  }
+
+  .motto-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+
+  @media (max-width: 860px) {
+    .motto-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .motto {
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.92;
+    color: var(--gold);
+  }
+
+  blockquote {
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--gold);
+  }
+
+  blockquote p {
+    max-width: 34ch;
+    font-size: var(--step-2);
+    font-weight: 300;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  blockquote footer {
+    margin-top: 1.25rem;
+    font-size: var(--step--1);
+    color: var(--ash);
+  }
+
+  .originators {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+
+  .originators-intro {
+    color: var(--ash);
+    max-width: 40ch;
+  }
+
+  .originators figure {
+    margin: 0;
+  }
+
+  .originators figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--ash);
+  }
+
+  .originators img {
+    width: 100%;
+    border: 1px solid var(--rule);
+    filter: sepia(0.35) contrast(1.05);
+  }
+
+  .originator-names {
+    columns: 12rem 2;
+    column-gap: 1.5rem;
+    font-size: 0.85rem;
+    line-height: 2;
+  }
+
+  .ig-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+  }
+
+  @media (max-width: 640px) {
+    .ig-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .ig-grid a {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 1;
+    background: #111;
+  }
+
+  .ig-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms ease, filter 300ms ease;
+  }
+
+  .ig-caption {
+    position: absolute;
+    inset: auto 0 0;
+    display: grid;
+    gap: 0.35rem;
+    padding: 2.5rem 1rem 1rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.92), transparent);
+    color: var(--limestone);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(0.5rem);
+    transition: opacity 220ms ease, transform 220ms ease;
+  }
+
+  .ig-caption time {
+    color: var(--gold-leaf);
+    font-size: 0.75rem;
+  }
+
+  .ig-grid a:hover .ig-caption,
+  .ig-grid a:focus-visible .ig-caption {
+    opacity: 1;
+    transform: none;
+  }
+
+  .ig-grid a:hover img,
+  .ig-grid a:focus-visible img {
+    transform: scale(1.03);
+  }
+
+  .ig-note {
+    margin-top: 1.25rem;
+    font-size: 0.8rem;
+    color: var(--ash);
+  }
+
+  .programs li {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 0.75rem clamp(2rem, 5vw, 4rem);
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .programs li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  @media (max-width: 760px) {
+    .programs li {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .programs h3 {
+    font-size: var(--step-1);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .programs p {
+    max-width: 60ch;
+    color: var(--limestone);
+  }
+
+  .programs .since {
+    color: var(--gold-leaf);
+    font-size: var(--step--1);
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+
+  .national {
+    margin-top: 1.75rem;
+    color: var(--ash);
+    font-size: var(--step--1);
+  }
+
+  .latest {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 2rem;
+  }
+
+  @media (max-width: 860px) {
+    .latest {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .find {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule-faint);
+  }
+
+  .find label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  .find-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .find input {
+    flex: 1 1 18rem;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    background: transparent;
+    border: 1px solid var(--rule);
+    color: var(--limestone);
+    font: inherit;
+  }
+
+  .find input::placeholder {
+    color: var(--ash);
+  }
+
+  .find input:focus {
+    border-color: var(--gold-leaf);
+    outline: none;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+
+  @media (max-width: 860px) {
+    .two-col {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .col-title {
+    font-size: var(--step-2);
+    margin-bottom: 1.75rem;
+  }
+
+  .col-title.big {
+    font-size: var(--step-3);
+  }
+
+  .officer-list li {
+    display: grid;
+    gap: 0.15rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--rule-faint);
+  }
+
+  .roles {
+    font-size: var(--step--1);
+    color: var(--ash);
+  }
+
+  .honors li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.1rem 1.5rem;
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--rule-faint);
+  }
+
+  .honor-title {
+    font-weight: 600;
+  }
+
+  .honor-from {
+    grid-row: 2;
+    font-size: 0.8rem;
+    color: var(--ash);
+  }
+
+  .honor-years {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: center;
+    max-width: 11rem;
+    text-align: right;
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--gold-leaf);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .membership-copy {
+    max-width: 52ch;
+    font-size: var(--step-1);
+    font-weight: 300;
+    line-height: 1.55;
+  }
+
+  .eligibility-title {
+    font-size: var(--step-0);
+    font-weight: 700;
+    letter-spacing: 0;
+    margin-bottom: 1rem;
+  }
+
+  .eligibility li {
+    position: relative;
+    padding: 0.85rem 0 0.85rem 1.75rem;
+    border-top: 1px solid var(--rule-faint);
+    max-width: 52ch;
+  }
+
+  .eligibility li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.45rem;
+    width: 0.6rem;
+    height: 1px;
+    background: var(--gold);
+  }
+</style>

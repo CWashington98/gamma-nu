@@ -1,0 +1,16 @@
+# Rebuilds the site every night so new Instagram posts appear without anyone touching the site.
+# Setup: in Cloudflare Pages > Settings > Builds > Deploy hooks, create a hook and save its URL
+# as the repository secret CF_DEPLOY_HOOK. Put IG_ACCESS_TOKEN in Cloudflare's build environment variables.
+name: Nightly rebuild
+
+on:
+  schedule:
+    - cron: "0 9 * * *" # 4am Eastern
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare build
+        run: curl -fsS -X POST "${{ secrets.CF_DEPLOY_HOOK }}"

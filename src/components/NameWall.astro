@@ -1,0 +1,113 @@
+---
+/**
+ * The hero backdrop: every recorded brother of Gamma Nu, set like names on a monument.
+ * The text drifts slowly upward. Moving a pointer over it lights the names nearby in gold.
+ */
+import { allNames } from "../lib/lineage";
+const names = allNames;
+---
+
+<div class="wall" aria-hidden="true" data-wall>
+  <div class="layer dim">
+    <div class="track">
+      <p>{names.map((n) => <><span>{n}</span>{" "}</>)}</p>
+      <p>{names.map((n) => <><span>{n}</span>{" "}</>)}</p>
+    </div>
+  </div>
+  <div class="layer lit">
+    <div class="track">
+      <p>{names.map((n) => <><span>{n}</span>{" "}</>)}</p>
+      <p>{names.map((n) => <><span>{n}</span>{" "}</>)}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const wall = document.querySelector<HTMLElement>("[data-wall]");
+  const host = wall?.parentElement;
+  if (wall && host && matchMedia("(pointer: fine)").matches) {
+    host.addEventListener("pointermove", (e) => {
+      const r = wall.getBoundingClientRect();
+      wall.style.setProperty("--x", `${e.clientX - r.left}px`);
+      wall.style.setProperty("--y", `${e.clientY - r.top}px`);
+      wall.dataset.lit = "";
+    });
+    host.addEventListener("pointerleave", () => delete wall.dataset.lit);
+  }
+</script>
+
+<style>
+  .wall {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    --x: 70%;
+    --y: 30%;
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0 -2%;
+  }
+
+  .track {
+    animation: drift 240s linear infinite;
+  }
+
+  .track p {
+    margin: 0;
+    padding-bottom: 0.4rem;
+    font-size: clamp(0.72rem, 0.65rem + 0.3vw, 0.9rem);
+    line-height: 2.25;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 500;
+  }
+
+  @media (min-width: 760px) {
+    .track p {
+      text-align: justify;
+      text-align-last: justify;
+    }
+  }
+
+  .track span {
+    margin-right: 1.4em;
+    white-space: nowrap;
+  }
+
+  .dim {
+    color: var(--gold);
+    opacity: 0.12;
+  }
+
+  @media (min-width: 760px) {
+    .dim {
+      opacity: 0.17;
+    }
+  }
+
+  /* Above the hero's darkening gradient, so lit names read at full strength. */
+  .lit {
+    z-index: 1;
+    color: var(--gold-leaf);
+    opacity: 0;
+    transition: opacity 400ms ease;
+    -webkit-mask-image: radial-gradient(circle 240px at var(--x) var(--y), #000 0%, #000 25%, rgba(0, 0, 0, 0.45) 60%, transparent 100%);
+    mask-image: radial-gradient(circle 240px at var(--x) var(--y), #000 0%, #000 25%, rgba(0, 0, 0, 0.45) 60%, transparent 100%);
+  }
+
+  .wall[data-lit] .lit {
+    opacity: 1;
+  }
+
+  @keyframes drift {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-50%);
+    }
+  }
+</style>

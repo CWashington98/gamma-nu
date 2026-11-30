@@ -1,0 +1,48 @@
+# Gamma Nu website: agent guide
+
+You are editing the website of the Mighty Gamma Nu Chapter of Alpha Phi Alpha Fraternity, Inc. at Penn State. The person asking is usually a chapter officer, not a developer. Make the change, run `npm run build`, and summarize what changed in plain language.
+
+## Where content lives
+
+Every routine edit is a data edit. Pages read from these files; change the data, not the page markup.
+
+| Request | File |
+| --- | --- |
+| New e-board, officer change | `src/data/chapter.json` → `officers` |
+| New line crossed, lineage correction | `src/data/lineage.json` (newest line first) |
+| Program text, honors, eligibility, links | `src/data/chapter.json` |
+| Instagram feed | Synced automatically by `scripts/sync-instagram.mjs`. Leave `src/data/instagram.json` alone. |
+
+A new line goes at the top of `lineage.json`:
+
+```json
+{
+  "id": "spring-2027",
+  "season": "Spring",
+  "year": 2027,
+  "name": "LINE NAME AS THE CHAPTER STYLES IT",
+  "brothers": [{ "n": 1, "name": "First M. Last" }],
+  "dp": ["Name"],
+  "adp": ["Name"]
+}
+```
+
+`id` is `season-year`, lowercase; add `-2` when two lines share a season. Use `"name": null` when a line name or brother's name is not on record. Copy line names exactly as given, including Greek letters and numerals used as letters (`REIΓΝ OF PHIDELITY`, `DI7INE INTERVENTION`).
+
+## Brand rules
+
+The fraternity enforces its brand standards, and a violation can affect the chapter's standing.
+
+- Colors come only from the tokens in `src/styles/global.css`: black and old gold, with limestone for text.
+- The typeface is Montserrat, standing in for the fraternity's Gotham.
+- Use official fraternity marks only as downloaded from apa1906.net, unaltered. The Gamma Nu crest (`public/img/gamma-nu-crest.webp`) is the chapter's own mark.
+- Membership content stays general: eligibility and a contact email. Intake details, dates and process stay off the site.
+- Write the chapter's name as "Alpha Phi Alpha Fraternity, Inc." on first mention.
+
+## Voice
+
+Plain, confident, brief. Sentence case for headings. Address readers directly ("Email the chapter"), and name things the way a student would.
+
+## Before you finish
+
+`npm run build` must pass. Open a pull request rather than pushing to `main`; Cloudflare builds a preview link for the officer to check.

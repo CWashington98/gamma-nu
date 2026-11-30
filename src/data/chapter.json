@@ -1,0 +1,81 @@
+{
+  "name": "Gamma Nu",
+  "fullName": "The Mighty Gamma Nu Chapter of Alpha Phi Alpha Fraternity, Inc.",
+  "house": "The 78th House of Alpha",
+  "nickname": "The Woodshop",
+  "motto": "Make It Happen",
+  "chartered": "1947-04-10",
+  "campus": "The Pennsylvania State University, University Park",
+  "location": "State College, PA",
+  "email": "pennstatealphas@gmail.com",
+  "instagram": "pennstatealphas",
+  "social": [
+    { "label": "Instagram", "url": "https://instagram.com/PennStateAlphas" },
+    { "label": "Facebook", "url": "https://www.facebook.com/PennStateAlphas" },
+    { "label": "YouTube", "url": "https://www.youtube.com/user/PennStateAlphas" },
+    { "label": "X (Twitter)", "url": "https://www.twitter.com/PennStateAlphas" }
+  ],
+  "quote": {
+    "text": "The chief significance of Alpha Phi Alpha lies in its purpose to stimulate, develop, and cement an intelligent, trained leadership in the unending fight for freedom, equality and fraternity. Our task is endless.",
+    "author": "Jewel Henry Arthur Callis",
+    "date": "May 1946"
+  },
+  "officers": [
+    { "role": "President", "name": "Nicholas A. Morrison" },
+    { "role": "Vice President", "name": "David O. Bayode" },
+    { "role": "Secretary", "name": "Nicholas A. Morrison" },
+    { "role": "Treasurer", "name": "David O. Bayode" },
+    { "role": "Editor of the Sphinx", "name": "David O. Bayode" },
+    { "role": "Chaplain", "name": "Nathaniel J. Cosme-Ortiz" },
+    { "role": "Historian", "name": "Nicholas A. Morrison" },
+    { "role": "Community Service Chair", "name": "Jared R. Williams" },
+    { "role": "Stroll Master", "name": "Nicholas A. Morrison" }
+  ],
+  "programs": [
+    {
+      "name": "Alpha Week",
+      "summary": "A week of service, workshops and events built around the fraternity's national programs. The lineup changes every year; the goal of leaving Penn State better than we found it does not."
+    },
+    {
+      "name": "Ebony & Ivory Week",
+      "since": 1984,
+      "summary": "Started with the Beta Chapter of Beta Sigma Beta in 1984. A week of conversations on race, gender, culture and identity, co-hosted with student organizations across campus."
+    },
+    {
+      "name": "Dr. Martin Luther King Jr. Oratorical Contest",
+      "summary": "A speaking competition and scholarship honoring Brother King, a 1952 initiate of Sigma Chapter, held with Penn State's MLK Commemoration."
+    },
+    {
+      "name": "Miss Black & Gold Scholarship Pageant",
+      "summary": "Our local round of the fraternity's scholarship pageant, open to women of every background. Gamma Nu's queens have gone on to win at the state, regional and national levels."
+    }
+  ],
+  "nationalPrograms": [
+    "Go-to-High-School, Go-to-College",
+    "A Voteless People Is a Hopeless People",
+    "Project Alpha",
+    "Brother's Keeper"
+  ],
+  "honors": [
+    { "title": "President's Cup of Excellence", "from": "Penn State Greek Column Awards", "years": [2016] },
+    { "title": "Chapter of Excellence", "from": "Penn State Greek Column Awards", "years": [2016, 2015, 2013] },
+    { "title": "NPHC Chapter of the Year", "from": "Penn State Greek Column Awards", "years": [2016, 2015] },
+    { "title": "Distinguished Chapter for Community Service", "from": "Penn State Greek Column Awards", "years": [2016, 2015] },
+    { "title": "Chapter of the Year", "from": "Penn State Greek Column Awards", "years": [2012] },
+    { "title": "Best Service to the General Community", "from": "National Pan-Hellenic Council", "years": [2002, 1999, 1997, 1994, 1993, 1992] },
+    { "title": "Most Beneficial Service Project", "from": "National Pan-Hellenic Council", "years": [2002, 2001, 1996] },
+    { "title": "Outstanding Original Project", "from": "National Pan-Hellenic Council", "years": [2001, 2000, 1999] }
+  ],
+  "eligibility": [
+    "Full-time Penn State University Park student working toward a first degree",
+    "At least one completed semester",
+    "Cumulative GPA of 2.7 or higher (the chapter's standard; the fraternity minimum is 2.5)",
+    "Registered to vote, if eligible",
+    "Of good character, and sponsored by a member of Gamma Nu in good standing"
+  ],
+  "links": [
+    { "label": "Alpha Phi Alpha Fraternity, Inc.", "url": "https://apa1906.net/" },
+    { "label": "Eastern Region", "url": "http://www.alphaeast.com/" },
+    { "label": "Membership information from the General Organization", "url": "https://apa1906.net/membership/" }
+  ]
+}

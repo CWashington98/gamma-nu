@@ -1,0 +1,250 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Plaque from "../components/Plaque.astro";
+import chapter from "../data/chapter.json";
+import { lines, byDecade, brotherCount, searchText } from "../lib/lineage";
+
+const decades = byDecade();
+const newest = lines[0].year;
+---
+
+<Layout
+  title="Lineage | Gamma Nu Chapter of Alpha Phi Alpha"
+  description={`Every line of the Mighty Gamma Nu Chapter of Alpha Phi Alpha at Penn State, from the 1947 charter members to ${newest}.`}
+>
+  <section class="intro wrap">
+    <h1>The lineage</h1>
+    <p class="lede">
+      Those who have walked through the doors of the 78th House of Alpha and contributed to its success are immortalized
+      here. It takes great dedication to enter this House, and even more to maintain it.
+    </p>
+    <p class="count">{lines.length} lines and {brotherCount} recorded brothers, 1947 to {newest}.</p>
+  </section>
+
+  <div class="controls">
+    <div class="wrap controls-inner">
+      <div class="search">
+        <label for="q" class="visually-hidden">Find a brother or line</label>
+        <input id="q" type="search" placeholder="Find a brother, line name or year" autocomplete="off" data-q />
+        <p class="status" role="status" aria-live="polite" data-status></p>
+      </div>
+      <nav aria-label="Decades" class="decades">
+        {decades.map((d) => <a href={`#d-${d.decade}`}>{d.decade}</a>)}
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    {
+      decades.map((d) => (
+        <section class="decade" id={`d-${d.decade}`} aria-labelledby={`h-${d.decade}`} data-decade>
+          <h2 id={`h-${d.decade}`}>{d.decade}</h2>
+          {d.lines.map((line) => (
+            <Plaque line={line} searchText={searchText(line)} />
+          ))}
+        </section>
+      ))
+    }
+
+    <div class="empty" hidden data-empty>
+      <p>No brother or line matches that search.</p>
+      <p>
+        Older records are incomplete. If a name is missing or misspelled, email the line, season and correct spelling to
+        <a href={`mailto:${chapter.email}?subject=Lineage%20correction`}>{chapter.email}</a>.
+      </p>
+    </div>
+
+    <p class="corrections">
+      Spot a missing name or a typo? Send corrections to
+      <a href={`mailto:${chapter.email}?subject=Lineage%20correction`}>{chapter.email}</a>.
+    </p>
+  </div>
+</Layout>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>("[data-q]")!;
+  const status = document.querySelector<HTMLElement>("[data-status]")!;
+  const empty = document.querySelector<HTMLElement>("[data-empty]")!;
+  const plaques = [...document.querySelectorAll<HTMLElement>(".plaque")];
+  const decades = [...document.querySelectorAll<HTMLElement>("[data-decade]")];
+
+  function apply(raw: string) {
+    const terms = raw.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const p of plaques) {
+      const hit = terms.every((t) => (p.dataset.search ?? "").includes(t));
+      p.hidden = terms.length > 0 && !hit;
+      if (!p.hidden) shown++;
+      for (const li of p.querySelectorAll<HTMLElement>("li[data-name]")) {
+        const name = li.dataset.name ?? "";
+        li.classList.toggle("match", terms.length > 0 && hit && terms.some((t) => name.includes(t)));
+      }
+    }
+    for (const d of decades) d.hidden = !d.querySelector(".plaque:not([hidden])");
+    empty.hidden = shown > 0;
+    status.textContent = terms.length ? `${shown} ${shown === 1 ? "line" : "lines"} found` : "";
+
+    const url = new URL(location.href);
+    if (terms.length) url.searchParams.set("q", raw.trim());
+    else url.searchParams.delete("q");
+    history.replaceState(null, "", url);
+  }
+
+  input.addEventListener("input", () => apply(input.value));
+
+  const initial = new URL(location.href).searchParams.get("q");
+  if (initial) {
+    input.value = initial;
+    apply(initial);
+    document.querySelector(".plaque:not([hidden])")?.scrollIntoView({ block: "start" });
+  }
+</script>
+
+<style>
+  :global(html) {
+    scroll-padding-top: 9.5rem;
+  }
+
+  .intro {
+    padding-block: clamp(4rem, 10vw, 7rem) clamp(2rem, 5vw, 3.5rem);
+  }
+
+  h1 {
+    font-size: clamp(3.2rem, 9vw, 7.5rem);
+    font-weight: 900;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+  }
+
+  .lede {
+    max-width: 52ch;
+    margin-top: 1.75rem;
+    font-size: var(--step-1);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .count {
+    margin-top: 1.25rem;
+    color: var(--gold-leaf);
+    font-weight: 600;
+    font-size: var(--step--1);
+  }
+
+  .controls {
+    position: sticky;
+    top: 4.25rem;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(10px);
+    border-block: 1px solid var(--rule-faint);
+  }
+
+  .controls-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-block: 0.85rem;
+  }
+
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1 1 22rem;
+  }
+
+  .search input {
+    flex: 1;
+    min-height: 2.75rem;
+    padding: 0.6rem 1rem;
+    background: transparent;
+    border: 1px solid var(--rule);
+    color: var(--limestone);
+    font: inherit;
+  }
+
+  .search input::placeholder {
+    color: var(--ash);
+  }
+
+  .search input:focus {
+    outline: none;
+    border-color: var(--gold-leaf);
+  }
+
+  .status {
+    font-size: 0.8rem;
+    color: var(--gold-leaf);
+    white-space: nowrap;
+  }
+
+  .decades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+  }
+
+  .decades a {
+    color: var(--ash);
+    text-decoration: none;
+    font-size: var(--step--1);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .decades a:hover {
+    color: var(--gold-leaf);
+  }
+
+  @media (max-width: 680px) {
+    .decades {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      width: 100%;
+      padding-bottom: 0.25rem;
+    }
+  }
+
+  .decade {
+    padding-top: clamp(3rem, 6vw, 5rem);
+  }
+
+  .decade[hidden] {
+    display: none;
+  }
+
+  .decade h2 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .empty {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 52ch;
+    padding-block: 3rem;
+  }
+
+  .empty[hidden] {
+    display: none;
+  }
+
+  .empty p:first-child {
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+
+  .corrections {
+    padding-block: 4rem;
+    color: var(--ash);
+    font-size: var(--step--1);
+    border-top: 1px solid var(--rule);
+  }
+</style>
