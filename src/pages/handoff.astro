@@ -1,0 +1,499 @@
+---
+import { url } from "../lib/url";
+import Layout from "../layouts/Layout.astro";
+
+const repo = "https://github.com/CWashington98/gamma-nu";
+
+const demos = [
+  {
+    tag: "Start here",
+    title: "5-Design Studio Selector",
+    href: url("/studio/"),
+    cta: "Open design selector",
+    summary:
+      "Compare five homepage and experience concepts side by side using the bottom bar or arrow keys: Old Main (recommended homepage), Roll Call (interactive lineage), Generations (1948 vs. modern slider), Scrapbook, and Event Pass.",
+  },
+  {
+    tag: "Try on your phone",
+    title: "Phone Event Editor Demo",
+    href: url("/admin-demo/"),
+    cta: "Try event editor",
+    summary:
+      "Test how a non-technical officer can change a room, cancel an event, or paste a ChatGPT flyer summary from a phone—and watch the homepage, bio link, and Instagram caption update together with one-tap Undo.",
+  },
+  {
+    tag: "Working site",
+    title: "Live Astro Prototype",
+    href: url("/"),
+    cta: "Browse prototype",
+    summary:
+      "Explore the working Gamma Nu prototype: the Wall of Names hero, upcoming events, searchable 1947–2025 lineage (58 lines, 252 brothers), and the /links Instagram bio page.",
+  },
+];
+
+const decisions = [
+  {
+    title: "Audit what Wix is doing today",
+    detail:
+      "Confirm the exact annual Wix bill and check whether anyone still uses the old Wix Brotherhood Lounge, Member Login, Webmaster Login, or Miss Black & Gold interest forms. Replace anything active before cancelling Wix.",
+  },
+  {
+    title: "Name two permanent account owners",
+    detail:
+      "Assign two chapter admins—such as the Chapter President and an Alumni Advisor—to hold master access to the domain registrar, Cloudflare, GitHub, and Meta app under a chapter email. Never tie ownership to one student's personal account.",
+  },
+  {
+    title: "Pick the visual direction",
+    detail:
+      "Open the 5-Design Studio Selector together and confirm whether to launch with the recommended blend: Old Main homepage + Roll Call lineage + Event Pass events.",
+  },
+  {
+    title: "Get chapter advisor sign-off",
+    detail:
+      "Have the advisor review the Gamma Nu crest, chapter photos, and general membership wording before switching pennstatealphas.com.",
+  },
+  {
+    title: "Offer a Neo a real portfolio role (optional)",
+    detail:
+      "Invite an undergrad in CS, IST, Engineering, or Marketing to co-lead the launch—it's a strong resume project without needing to maintain the site every week.",
+  },
+];
+
+const phases = [
+  {
+    phase: "Phase 1",
+    name: "Foundation",
+    detail:
+      "Launch the redesigned Astro site on Cloudflare's free tier, replace sample data with real chapter info, point pennstatealphas.com, and cancel the Wix subscription.",
+  },
+  {
+    phase: "Phase 2",
+    name: "Instagram Auto-Sync",
+    detail:
+      "Switch @pennstatealphas to a free Business or Creator account. Cloudflare pulls new posts every 15 minutes and auto-renews the 60-day Meta access token—staying active all summer.",
+  },
+  {
+    phase: "Phase 3",
+    name: "Mobile Admin Page",
+    detail:
+      "Give officers a private /admin form on their phone so two undergrads with zero instructions can publish an event, fix a room change, and undo a mistake in under 60 seconds.",
+  },
+  {
+    phase: "Phase 4 (Optional)",
+    name: "Two-Way Publishing",
+    detail:
+      "Create an event once in /admin and publish to the website, /links bio page, Google Calendar, and Instagram feed with a generated branded graphic after one approval.",
+  },
+];
+
+const turnover = [
+  "Confirm both permanent Owners (President + Alumni Advisor) can sign into the domain registrar, Cloudflare, GitHub, and the Meta developer app.",
+  "Confirm pennstatealphas.com auto-renewal is enabled and the billing card is current.",
+  "Invite the incoming Communications Chair and Historian to manage content; remove outgoing editors.",
+  "Update the officer roster for the new term (under 5 minutes).",
+  "Run one 60-second phone drill with the incoming Communications Chair: add a test event, move its room, preview it, and undo/delete it.",
+  "Confirm @pennstatealphas posts are still syncing automatically.",
+];
+---
+
+<Layout
+  title="Chapter Handoff & Review Hub | Gamma Nu"
+  description="Interactive design selector, mobile event editor demo, cost breakdown, and rollout plan for the Gamma Nu Chapter website modernization."
+>
+  <section class="intro wrap">
+    <p class="eyebrow">Chapter review &amp; handoff hub</p>
+    <h1>Drive the new Gamma Nu site</h1>
+    <p class="lede">
+      Everything the executive board, undergrads, and advisor need to test the prototypes, compare the five design
+      concepts, and decide how to move off Wix (~$225–$369/yr) to a free-to-host system (~$12–$21/yr for the domain
+      only) that stays fresh from Instagram.
+    </p>
+    <div class="actions">
+      <a class="btn" href={url("/studio/")}>Open 5-Design Selector</a>
+      <a class="btn ghost" href={url("/admin-demo/")}>Try Phone Event Editor</a>
+      <a class="btn ghost" href={url("/lineage/")}>Search 1947–2025 Lineage</a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="demos-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="demos-title">Try everything live</h2>
+        <p>Nothing here changes pennstatealphas.com yet. Click around on your phone or laptop.</p>
+      </div>
+      <div class="demo-grid">
+        {
+          demos.map((d) => (
+            <article class="demo-card">
+              <p class="tag">{d.tag}</p>
+              <h3>{d.title}</h3>
+              <p>{d.summary}</p>
+              <a class="btn ghost" href={d.href}>
+                {d.cta}
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="why-title">
+    <div class="wrap two-col">
+      <div>
+        <h2 id="why-title" class="col-title">Why switch from Wix?</h2>
+        <p class="body-copy">
+          The current Wix site requires a paid subscription for a custom domain and goes stale between semesters. The new
+          Astro + Cloudflare setup cuts recurring costs by ~90–97%, follows Alpha Phi Alpha's Black &amp; Old Gold brand
+          standards, and runs on a simple rule: <strong>publish once, show everywhere, preserve forever</strong>.
+        </p>
+        <p class="body-copy">
+          Using Meta's free official Instagram Login API (no Facebook page required), Cloudflare checks
+          <strong>@pennstatealphas</strong> every 15 minutes so the website stays fresh even if nobody logs in all
+          semester—including over summer break.
+        </p>
+      </div>
+      <div>
+        <h3 class="sub-title">Estimated cost comparison</h3>
+        <ul class="compare">
+          <li>
+            <span>Current Wix site + domain</span>
+            <strong class="muted">~$225–$369 / yr</strong>
+          </li>
+          <li>
+            <span>New Astro + Cloudflare hosting</span>
+            <strong class="gold">$0 / yr</strong>
+          </li>
+          <li>
+            <span>Official Instagram API sync</span>
+            <strong class="gold">$0 / yr</strong>
+          </li>
+          <li>
+            <span>Domain renewal (pennstatealphas.com)</span>
+            <strong>~$12–$21 / yr</strong>
+          </li>
+          <li class="total">
+            <span>5-year total savings</span>
+            <strong class="gold">~$1,050–$1,740</strong>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="decisions-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="decisions-title">Five decisions for the e-board</h2>
+        <p>Run through these in 10 minutes at the next chapter meeting before touching the domain.</p>
+      </div>
+      <ol class="numbered">
+        {
+          decisions.map((item, i) => (
+            <li>
+              <span class="num">0{i + 1}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.detail}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="phases-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="phases-title">Phased rollout</h2>
+        <p>Ship in four small stages so the chapter gets value right away without taking on complexity nobody needs.</p>
+      </div>
+      <ol class="phase-list">
+        {
+          phases.map((p) => (
+            <li>
+              <p class="phase-label">{p.phase}</p>
+              <div>
+                <h3>{p.name}</h3>
+                <p>{p.detail}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="turnover-title">
+    <div class="wrap two-col">
+      <div>
+        <h2 id="turnover-title" class="col-title">15-minute annual handoff</h2>
+        <p class="body-copy">
+          Student sites break at graduation when passwords live on one person's laptop. Run this checklist once a year
+          right after elections so the next e-board inherits everything cleanly.
+        </p>
+        <ul class="checklist">
+          {turnover.map((step) => <li>{step}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="col-title">Full docs &amp; open questions</h2>
+        <p class="body-copy">
+          Every guide, technical note, and historical lineage question lives in the GitHub repository so any brother or
+          AI coding tool can pick up where we left off.
+        </p>
+        <ul class="doc-links">
+          <li>
+            <a href={`${repo}/blob/main/docs/HANDOFF.md`}>Full Chapter Handoff Packet (Markdown)</a>
+            <span>Complete brief, roles, brand guardrails, copy-paste pitch, and technical appendix.</span>
+          </li>
+          <li>
+            <a href={`${repo}/blob/main/LINEAGE-QUESTIONS.md`}>11 Open Lineage Questions</a>
+            <span>Spellings, blank entries, and the missing Souljas of the Night line for prophytes &amp; historian.</span>
+          </li>
+          <li>
+            <a href={`${repo}/blob/main/docs/UPDATE-GUIDE.md`}>Phone Update Guide &amp; ChatGPT Flyer Prompt</a>
+            <span>Step-by-step officer routine plus the 6-line prompt for scanning event flyers.</span>
+          </li>
+          <li>
+            <a href={`${repo}/blob/main/docs/STRATEGY.md`}>Chapter Purpose &amp; Validation Brief</a>
+            <span>How to test event invitations with students before building extra tooling.</span>
+          </li>
+          <li>
+            <a href={`${repo}/blob/main/AGENTS.md`}>AI Assistant Guide (AGENTS.md)</a>
+            <span>Brand rules and file map so Claude or ChatGPT can safely edit content via Pull Request.</span>
+          </li>
+          <li>
+            <a href={repo}>GitHub Repository (CWashington98/gamma-nu)</a>
+            <span>Source code, commit history, and GitHub Pages deploy workflow.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .intro {
+    padding-block: clamp(3.5rem, 9vw, 6.5rem) clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .eyebrow {
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: var(--gold-leaf);
+    margin-bottom: 0.75rem;
+  }
+
+  h1 {
+    max-width: 14ch;
+    font-size: clamp(2.8rem, 7.5vw, 6rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.94;
+  }
+
+  .lede {
+    max-width: 58ch;
+    margin-top: 1.5rem;
+    font-size: var(--step-1);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 860px) {
+    .demo-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .demo-card {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 0.85rem;
+    padding: 1.75rem;
+    border: 1px solid var(--rule);
+    background: rgba(187, 141, 9, 0.03);
+  }
+
+  .tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--gold-leaf);
+  }
+
+  .demo-card h3 {
+    font-size: var(--step-1);
+    letter-spacing: -0.01em;
+  }
+
+  .demo-card p:not(.tag) {
+    color: var(--ash);
+    font-size: var(--step--1);
+  }
+
+  .demo-card .btn {
+    justify-self: start;
+    margin-top: 0.5rem;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  @media (max-width: 860px) {
+    .two-col {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .col-title {
+    font-size: var(--step-2);
+    margin-bottom: 1.25rem;
+  }
+
+  .sub-title {
+    font-size: var(--step-1);
+    margin-bottom: 1.25rem;
+  }
+
+  .body-copy {
+    max-width: 54ch;
+    color: var(--limestone);
+    margin-bottom: 1.1rem;
+  }
+
+  .compare li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--rule-faint);
+    font-size: var(--step--1);
+  }
+
+  .compare li.total {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    font-size: var(--step-0);
+  }
+
+  .compare .gold {
+    color: var(--gold-leaf);
+  }
+
+  .compare .muted {
+    color: var(--ash);
+  }
+
+  .numbered li,
+  .phase-list li {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 0.75rem clamp(1.5rem, 4vw, 3rem);
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .phase-list li {
+    grid-template-columns: 11rem 1fr;
+  }
+
+  .numbered li:last-child,
+  .phase-list li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  @media (max-width: 680px) {
+    .numbered li,
+    .phase-list li {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .num {
+    font-size: var(--step-2);
+    font-weight: 900;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .phase-label {
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: var(--gold-leaf);
+    padding-top: 0.2rem;
+  }
+
+  .numbered h3,
+  .phase-list h3 {
+    font-size: var(--step-1);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.45rem;
+  }
+
+  .numbered p,
+  .phase-list p:not(.phase-label) {
+    max-width: 62ch;
+    color: var(--ash);
+  }
+
+  .checklist {
+    margin-top: 1.5rem;
+  }
+
+  .checklist li {
+    position: relative;
+    padding: 0.75rem 0 0.75rem 1.75rem;
+    border-top: 1px solid var(--rule-faint);
+    font-size: var(--step--1);
+  }
+
+  .checklist li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.15rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 1px solid var(--gold);
+  }
+
+  .doc-links {
+    margin-top: 1.5rem;
+  }
+
+  .doc-links li {
+    display: grid;
+    gap: 0.2rem;
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--rule-faint);
+  }
+
+  .doc-links a {
+    font-weight: 700;
+  }
+
+  .doc-links span {
+    font-size: 0.85rem;
+    color: var(--ash);
+  }
+</style>

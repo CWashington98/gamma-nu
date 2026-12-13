@@ -63,6 +63,21 @@ const jsonLd = {
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    {/* Prototype review strip for chapter feedback — remove before switching pennstatealphas.com live. */}
+    <aside class="review-bar" aria-label="Chapter prototype tools">
+      <div class="wrap review-inner">
+        <span class="review-label">Prototype preview</span>
+        <ul class="review-links">
+          <li><a href={url("/studio/")}>5-Design Selector</a></li>
+          <li><a href={url("/admin-demo/")}>Phone Event Demo</a></li>
+          <li>
+            <a href={url("/handoff/")} aria-current={url("/handoff/").replace(/\/$/, "") === path ? "page" : undefined}>
+              Chapter Handoff
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="brand" href={url("/")} aria-label="Gamma Nu home">
@@ -125,6 +140,44 @@ const jsonLd = {
 </html>
 
 <style>
+  .review-bar {
+    background: #11100c;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.78rem;
+  }
+
+  .review-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 1.25rem;
+    padding-block: 0.45rem;
+  }
+
+  .review-label {
+    color: var(--ash);
+    font-weight: 600;
+  }
+
+  .review-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .review-links a {
+    color: var(--gold-leaf);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .review-links a:hover,
+  .review-links a[aria-current="page"] {
+    color: var(--limestone);
+    text-decoration: underline;
+  }
+
   .site-header {
     position: sticky;
     top: 0;

@@ -52,4 +52,4 @@ Plain, confident, brief. Sentence case for headings. Address readers directly ("
 
 ## Before you finish
 
-`npm run build` must pass. Open a pull request rather than pushing to `main`, so a brother can review the change; merging to `main` publishes the site.
+`npm run build` must pass. Open a pull request rather than pushing to `main`, so a brother can review the change; merging to `main` publishes the site. Note: remove the temporary `.review-bar` prototype strip in `src/layouts/Layout.astro` before switching `pennstatealphas.com` to production.
