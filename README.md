@@ -1,6 +1,17 @@
 # Penn State Alphas
 
-Website for the Mighty Gamma Nu Chapter of Alpha Phi Alpha Fraternity, Inc., chartered at Penn State on April 10, 1947. A static Astro site that hosts for free (GitHub Pages or Cloudflare) and is updated by asking an AI assistant.
+Website for the Mighty Gamma Nu Chapter of Alpha Phi Alpha Fraternity, Inc., chartered at Penn State on April 10, 1947. A static Astro site that hosts for free (GitHub Pages or Cloudflare) and is updated by asking an AI assistant or through a planned mobile admin page.
+
+## Live preview & chapter demos
+
+- **Chapter Handoff Hub (start here for e-board / undergrads):** https://cwashington98.github.io/gamma-nu/handoff/
+- **5-Design Studio Selector:** https://cwashington98.github.io/gamma-nu/studio/
+- **Phone Event Editor Demo:** https://cwashington98.github.io/gamma-nu/admin-demo/
+- **Prototype Website:** https://cwashington98.github.io/gamma-nu/
+- **Searchable Lineage (1947–2025):** https://cwashington98.github.io/gamma-nu/lineage/
+- **Link-in-Bio Page:** https://cwashington98.github.io/gamma-nu/links/
+
+Full chapter docs live in [`docs/HANDOFF.md`](docs/HANDOFF.md), [`docs/UPDATE-GUIDE.md`](docs/UPDATE-GUIDE.md), [`docs/STRATEGY.md`](docs/STRATEGY.md), and [`LINEAGE-QUESTIONS.md`](LINEAGE-QUESTIONS.md).
 
 ## Run it
 
